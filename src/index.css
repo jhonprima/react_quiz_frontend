@@ -1,0 +1,141 @@
+/* src/index.css */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f7f6;
+  color: #333;
+}
+
+/* ========================================= */
+/* PERBAIKAN LAYOUT UTAMA (#root) */
+/* Mengubah align-items: flex-start menjadi center agar vertikal di tengah */
+/* ========================================= */
+#root {
+  display: flex;
+  justify-content: center; /* Memposisikan horizontal di tengah */
+  align-items: center; /* Memposisikan vertikal di tengah */
+  min-height: 100vh; /* Memastikan mengambil tinggi penuh layar */
+  padding: 0 20px; /* Menghilangkan padding atas/bawah yang mengganggu centering */
+}
+
+/* ========================================= */
+/* PERBAIKAN CONTAINER */
+/* Mengatur max-width agar tidak terlalu lebar */
+/* ========================================= */
+.container {
+  width: 100%;
+  max-width: 450px; /* Diperkecil agar lebih fokus pada form */
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Shadow lebih kuat */
+  padding: 40px; /* Padding lebih besar */
+  /* Tambahan: Tambahkan animasi ringan saat dimuat */
+  animation: fadeIn 0.5s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Login Screen Styling --- */
+.login-container h1 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 30px;
+  font-size: 1.8em; /* Ukuran font H1 diperbesar */
+}
+
+.login-container input,
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+.login-container button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.login-container button:hover {
+  background-color: #0056b3;
+}
+
+/* --- Quiz Screen Styling --- */
+.quiz-container {
+  /* Sudah dibungkus oleh .container di komponen */
+}
+
+/* Styling untuk Komponen Question */
+.question-card h3 {
+  margin-top: 0;
+  color: #28a745;
+  font-size: 1.25em;
+  margin-bottom: 20px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 kolom jawaban */
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.option-button {
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #007bff;
+  background-color: white;
+  color: #007bff;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.option-button:hover {
+  background-color: #e9f5ff;
+  transform: translateY(-2px);
+}
+
+/* --- Tambahan Styling Efek Hover --- */
+
+/* Efek Hover untuk Tombol Utama */
+/* Menggunakan .container button untuk menargetkan semua tombol utama, 
+   termasuk Resume dan tombol di ResultScreen */
+.login-container button:hover,
+.container button:hover {
+  filter: brightness(1.1); /* Sedikit lebih cerah saat di-hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+}
+
+/* Efek Tombol Jawaban */
+.option-button:active {
+  transform: scale(0.98); /* Sedikit memendek saat ditekan */
+}
+
+/* Header Timer */
+header {
+  align-items: center; /* Meratakan item di tengah secara vertikal */
+}
+
+/* Progres Soal */
+.quiz-container p {
+  padding-right: 5px;
+  color: #555;
+  font-size: 0.9em;
+  margin-top: -10px; /* Tarik sedikit ke atas */
+}
